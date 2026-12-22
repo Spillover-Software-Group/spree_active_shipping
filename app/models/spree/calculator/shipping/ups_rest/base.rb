@@ -4,6 +4,8 @@ module Spree
   module Calculator::Shipping
     module UpsRest
       class Base < Spree::Calculator::Shipping::ActiveShipping::Base
+        include ::Spree::ActiveShipping::UpsPacking
+
         def carrier
           ::ActiveShipping::UPSRest.new(
             client_id: Spree::ActiveShipping::Config[:ups_client_id],

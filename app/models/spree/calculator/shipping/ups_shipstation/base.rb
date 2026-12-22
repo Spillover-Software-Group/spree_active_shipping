@@ -2,6 +2,8 @@ module Spree
   module Calculator::Shipping
     module UpsShipstation
       class Base < Spree::Calculator::Shipping::ActiveShipping::Base
+        include ::Spree::ActiveShipping::UpsPacking
+
         def compute_package(package)
           order = package.order
           stock_location = package.stock_location
