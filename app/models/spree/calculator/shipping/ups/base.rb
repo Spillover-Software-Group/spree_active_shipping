@@ -4,6 +4,8 @@ module Spree
   module Calculator::Shipping
     module Ups
       class Base < Spree::Calculator::Shipping::ActiveShipping::Base
+        include ::Spree::ActiveShipping::UpsPacking
+
         def carrier
           carrier_details = {
             login: Spree::ActiveShipping::Config[:ups_login],
